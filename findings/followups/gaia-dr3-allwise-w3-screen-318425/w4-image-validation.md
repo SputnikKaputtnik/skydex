@@ -20,6 +20,8 @@ plot:
 
 ## Scope
 
+The version 2.0.0 dataset is archived at [Zenodo DOI 10.5281/zenodo.25377662](https://doi.org/10.5281/zenodo.25377662).
+
 The [v2 release](https://github.com/SputnikKaputtnik/gaia-allwise-w3-screen/releases/tag/v2.0.0) follows 558 stars outside the original list of 318,425 non-selections. The original ledger remains unchanged. Of 18 targets without an image alert, three showed NEOWISE variability in at least one band under both quality filters. Two had too few strict visits for classification. We make no discovery claim for any source.
 
 ## W4 sensitivity
