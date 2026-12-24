@@ -132,10 +132,11 @@ The star is fainter when W2 is brighter: r = −0.76 to −0.87 for averaging wi
 
 Dust released in bursts could explain the link, because it glows and also blocks starlight, but only five separate bright or faint spells support it. The CTIO images lack a flat-field correction, and the star lies near their edge.
 
-A dusty galaxy behind the star is unlikely. AllWISE and Gaia positions agree to 0.03 arcsec, so a blended source would have to lie within about 0.6 arcsec. At most one of about 450 AllWISE sources of similar W3 brightness in 13.6 square degrees fits the excess, which limits chance matches within 0.6 arcsec in the whole search to fewer than 0.1 (95 %). One warning remains: in the AllWISE images the 12 μm light is centred 1.5 arcsec from the 3.4 μm light, an offset that chance produces in 2.5 % of cases.
+A dusty galaxy behind the star is unlikely. AllWISE and Gaia positions agree to 0.03 arcsec, so a blended source would have to lie within about 0.6 arcsec. At most one of about 450 AllWISE sources of similar W3 brightness in 13.6 square degrees fits the excess, which limits chance matches within 0.6 arcsec in the whole search to fewer than 0.1 (95 %). In the sharper unWISE images, calibrated on 75 ordinary stars of similar signal-to-noise, the 12 μm light is centred 0.4 arcsec from the star; 13–20 % of those stars show an offset at least as large.
 
 The age is open. We found no co-moving group and no Ca II emission in the Gaia DR4 activity index, but there is no published spectrum, so this could also be a late remnant of a young disk. An optical spectrum with Hα and lithium would separate the two cases.
 
 ## Corrections
 
 - 2026-12-24: Added visible light curves from Catalina (2005–2015) and CTIO (2004–2010). The first version called the link between visible and infrared light only a hint, because it rested mostly on one episode (r = −0.80 with nine visits, −0.43 without 2016–2017). With 11–15 epochs it no longer depends on that episode. Also added the ATLAS variable star listing, which the first check had missed.
+- 2026-12-25: Remeasured the position of the 12 μm light in unWISE images (Lang 2014). The earlier value (1.5 arcsec, 2.5 % by chance) came from smoothed AllWISE images and included a shift of about 0.6 arcsec that affects the whole image. The size of the excess is unchanged.
