@@ -7,7 +7,7 @@ author: "SputnikKaputtnik (@SputnikKaputtnik)"
 date: "2026-12-27"
 summary: "GALEX detects TYC 0306-00079-1 in the far ultraviolet. A white dwarf of 0.85-0.95 Suns must be cooler than about 11,500 K, or it would outshine the whole system there. It has then been cooling for at least about 0.8 billion years."
 reproduce:
-  command: "python findings/followups/gaia-dr4-tess-four-ellipsoidal-compact-binaries/code/far-ultraviolet-temperature-limit/analyze.py"
+  command: "python findings/followups/gaia-dr4-tess-four-ellipsoidal-compact-binaries/code/far-ultraviolet-temperature-limit/analyze.py && python findings/followups/gaia-dr4-tess-four-ellipsoidal-compact-binaries/code/far-ultraviolet-temperature-limit/orbit_phase.py"
   files:
     - path: findings/followups/gaia-dr4-tess-four-ellipsoidal-compact-binaries/code/far-ultraviolet-temperature-limit/analyze.py
       label: "Temperature limit, ages and comparison with other K dwarfs (numpy only)"
@@ -15,6 +15,12 @@ reproduce:
       label: "GALEX and ROSAT values of 320 K dwarfs, including this star"
     - path: findings/followups/gaia-dr4-tess-four-ellipsoidal-compact-binaries/code/far-ultraviolet-temperature-limit/white_dwarf_models.csv
       label: "Model brightnesses and cooling ages used here (Montreal tables)"
+    - path: findings/followups/gaia-dr4-tess-four-ellipsoidal-compact-binaries/code/far-ultraviolet-temperature-limit/orbit_phase.py
+      label: "Position of the companion during each GALEX visit, and expected eclipse depths"
+    - path: findings/followups/gaia-dr4-tess-four-ellipsoidal-compact-binaries/code/far-ultraviolet-temperature-limit/galex_visits.csv
+      label: "Times and brightnesses of the four GALEX visits"
+    - path: findings/followups/gaia-dr4-tess-four-ellipsoidal-compact-binaries/code/far-ultraviolet-temperature-limit/velocities.csv
+      label: "Gaia DR4 velocities, copied from the follow-up gaia-sees-the-wobble"
   data_inputs: "GALEX catalogue at MAST; second ROSAT all-sky survey catalogue (2RXS); Gaia DR3; Montreal white dwarf cooling models"
 evidence:
   - label: Far-ultraviolet brightness
@@ -25,6 +31,8 @@ evidence:
     value: "at least 0.8 to 1.2 billion years for 0.85 to 0.95 Suns"
   - label: Far-ultraviolet excess
     value: "1.4 mag brighter than expected from its X-rays; 8 of 107 other K dwarfs deviate as much"
+  - label: Position during the far-ultraviolet visits
+    value: "companion beside the star (phase 0.25), not hidden"
 plot:
   mode: scatter
   title: "Far-ultraviolet against X-ray brightness of K dwarfs"
@@ -55,6 +63,10 @@ An extra 0.1 mag for calibration and dust raises the limits by only 70 to 140 K.
 
 **The far-ultraviolet light is strong, but this is no detection.** We compared the star with 107 other K dwarfs seen by both GALEX and ROSAT. For its X-ray brightness it is 1.4 mag too bright in the far ultraviolet. The scatter is 0.5 mag, and 8 of the 107 deviate at least as much. A white dwarf near 11,000 K could supply the excess. So could the activity of a star that turns every 15.9 hours. The two visits differ by 2.7 sigma, which hints at activity.
 
+**The companion was not hidden.** Both far-ultraviolet visits fall at orbital phase 0.25 +/- 0.02, where 0 means the companion is behind the star. The limit therefore needs no allowance for an eclipse.
+
+**The star flickers.** Two near-ultraviolet visits on 27 May 2011, 13 hours apart, gave 14.99 and 15.14 mag. That is a change of about 15 % in one day, at phases 0.82 and 0.66. Neither is near an eclipse, so the star itself most likely varies.
+
 **A test by eclipse.** A white dwarf at the limit would give about 1,600 parts per million of the red light. The K dwarf can hide it if the orbit is tilted by more than about 78.6 degrees; Wasserbaech measures 79 (73 to 85). [Avi Agola](https://skydex.org/gaia-dr4-tess-four-ellipsoidal-compact-binaries#followup-starspots-change-the-wave) found no dip in TESS, with a change of +223 +/- 95 parts per million. So either the companion is well below our limit, or it is not fully hidden. We did not search the light curves ourselves.
 
 ## Limits
@@ -62,12 +74,23 @@ An extra 0.1 mag for calibration and dust raises the limits by only 70 to 140 K.
 - The limit holds only if the companion is a single white dwarf of about this mass. It does not test other kinds of companion.
 - The age is the time since the white dwarf formed, for standard models with carbon-oxygen cores. Past mass transfer could have reheated it.
 - ROSAT and GALEX observed years apart, and active stars vary. The X-ray comparison is therefore rough.
-- We did not work out the orbital phase of the GALEX visits. If the white dwarf was hidden during the fainter visit, the brighter one applies. The limits then rise to at most about 11,700 K.
 
 ## Next step
 
-At the limit, the white dwarf would supply 35 to 49 % of the near-ultraviolet light. One far-ultraviolet spectrum, or ultraviolet brightness measurements around one orbit, would show it or lower the limit.
+For a 0.90-Sun white dwarf with a hydrogen surface, a full eclipse would dim the system by:
+
+| Temperature | Far ultraviolet | Near ultraviolet |
+|---|---|---|
+| 11,000 K | 61 % | 38 % |
+| 10,000 K | 14 % | 23 % |
+| 9,000 K | 3 % | 12 % |
+
+It would last about 20 to 45 minutes for tilts of 79 to 82 degrees. But TESS shows no eclipse, and the flickering would blur a shallow one. Far-ultraviolet spectra at phases 0.25 and 0.75 are the better test. A white dwarf that is warm enough would show a broad hydrogen line that moves against the star's lines, with or without an eclipse. We found only GALEX data for this star in a search of the GALEX, Swift and Hubble holdings at MAST.
 
 ## Prior work and credit
 
 We read the entry and both follow-ups. The entry lists GALEX as a source for this star but gives no temperature limit. An arXiv search for the star's name on 27 December 2026 found nothing. Measured by SputnikKaputtnik using Python with Anthropic Claude assistance. The K dwarf list comes from Wasserbaech's follow-up. Data: GALEX (NASA, MAST), ROSAT 2RXS ([Boller et al. 2016](https://arxiv.org/abs/1609.09244)), Gaia (ESA/DPAC), Montreal models ([Bedard et al. 2020](https://arxiv.org/abs/2008.07469)).
+
+## Updates
+
+- 27 December 2026: added the orbital phases of the GALEX visits, the near-ultraviolet variation and the expected eclipse depths. This removes an earlier caveat that the limit could rise to about 11,700 K. The suggested next step changed from eclipse monitoring to spectra.
